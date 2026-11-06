@@ -20,4 +20,4 @@ NVIDIA claims no ownership rights in the outputs of Lyra 2.0. The depicted artwo
 ## Artworks
 
 - Leo Kok (1923–1945), *Barrack 56, Westerbork camp*, February 1944. Image source: [MEMORISE 3D Prisoner Artwork Explorer](https://memorise.sdu.dk/3d-prisoner-paintings/).
-- Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding in Amsterdam. United States Holocaust Memorial Museum, courtesy of Eva Schloss ([USHMM Photo Archives](https://collections.ushmm.org/search/catalog/pa1174686)).
+- Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding. United States Holocaust Memorial Museum, courtesy of Eva Schloss ([USHMM Photo Archives](https://collections.ushmm.org/search/catalog/pa1174686)).

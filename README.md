@@ -72,7 +72,7 @@ When the camera turns sideways, which only a custom trajectory allows, Lyra 2.0 
 
 ## Context and responsible use
 
-Both works were made by young Jewish artists under Nazi persecution: Leo Kok (1923–1945) in the Westerbork transit camp, Heinz Geiringer (1926–1945) while hiding in Amsterdam. Neither of them could consent to this use of their work.
+Both works were made by young Jewish artists under Nazi persecution: Leo Kok (1923–1945) as a prisoner in the Westerbork transit camp, Heinz Geiringer (1926–1945) while in hiding. Both were deported and died in 1945. 
 
 - The scenes are model outputs, not reconstructions of historical spaces.
 - The coloring is meant to stay with the scene. If you build on the PLY files, please keep the `herkunft` property and do not show generated views without saying what they are.
