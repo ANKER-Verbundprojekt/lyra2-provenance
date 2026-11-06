@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "lyra2-provenance: provenance coloring for 3D Gaussian Splatting scenes generated with Lyra 2.0"
+authors:
+  - family-names: Henning
+    given-names: Tim
+  - family-names: Meinecke
+    given-names: Christofer
+  - family-names: Freybe
+    given-names: Konstantin
+repository-code: "https://github.com/ANKER-Verbundprojekt/lyra2-provenance"
+license: MIT
+abstract: >-
+  Post-hoc analysis of the visual provenance of single-image-generated
+  3D Gaussian Splatting scenes. The script distinguishes splats that are
+  visible from the camera of the original input image from unobserved
+  regions synthesized by the generative model (NVIDIA Lyra 2.0), tints
+  them orange and blue, and stores the provenance as a per-splat property
+  in the exported PLY file.
+keywords:
+  - 3D Gaussian Splatting
+  - provenance
+  - generative AI
+  - Lyra 2.0
+  - Holocaust remembrance
+  - digital humanities
+references:
+  - type: article
+    title: "Lyra 2.0: Explorable Generative 3D Worlds"
+    authors:
+      - family-names: Shen
+        given-names: Tianchang
+      - family-names: Bahmani
+        given-names: Sherwin
+      - family-names: He
+        given-names: Kai
+      - family-names: Srinivasan
+        given-names: Sangeetha Grama
+      - family-names: Cao
+        given-names: Tianshi
+      - family-names: Ren
+        given-names: Jiawei
+      - family-names: Li
+        given-names: Ruilong
+      - family-names: Wang
+        given-names: Zian
+      - family-names: Sharp
+        given-names: Nicholas
+      - family-names: Gojcic
+        given-names: Zan
+      - family-names: Fidler
+        given-names: Sanja
+      - family-names: Huang
+        given-names: Jiahui
+      - family-names: Ling
+        given-names: Huan
+      - family-names: Gao
+        given-names: Jun
+      - family-names: Ren
+        given-names: Xuanchi
+    year: 2026
+    doi: "10.48550/arXiv.2604.13036"

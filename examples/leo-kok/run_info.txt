@@ -1,0 +1,36 @@
+# Lyra-2.0-Lauf
+Start:             2026-10-22 11:42:11
+Job-ID:            4450143
+Knoten:            c96
+GPU:               NVIDIA H100
+Modus:             zoom
+Qualität:          fast
+Seed:              1
+Tag:               -
+Experiment:        herkunft (<Workspace>/experimente/herkunft)
+Herkunft:          ja (orange = Original, blau = generiert)
+Bild:              <Workspace>/experimente/herkunft/inputs/leo-kok.png
+Prompt-Datei:      <Workspace>/experimente/herkunft/inputs/leo-kok_zoom.txt
+Negativ-Prompt:    keiner (wirkt im fast-Modus nicht)
+Zoom-LoRAs:        realism_boost 0, detail_enhancer 0
+Lyra-Commit:       9fffc9a (2026-07-20)
+NVTE_FUSED_ATTN:   0
+Zoom:              rein 1.5 × center_depth in 241 Frames, raus 0.15 × center_depth in 81 Frames
+Befehl:            python ~/lyra2/make_trajectory.py --image <Workspace>/experimente/herkunft/inputs/leo-kok.png --outdir <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/boden --sequence rein
+Zoom-Richtung:     parallel zum Boden, auf Bildpunkt 414,310 zu
+Befehl:            python ~/lyra2/lyra2_launch.py zoom --herkunft --travel-point 414,310 -- --input_image_path <Workspace>/experimente/herkunft/inputs/leo-kok.png --experiment lyra2 --checkpoint_dir checkpoints/model --prompt <prompt.txt> --seed 1 --output_path <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143 --lora_weights 0 0 --num_frames_zoom_in 241 --num_frames_zoom_out 81 --zoom_in_strength 1.5 --zoom_out_strength 0.15 --use_dmd
+Gedächtnis zoom_in: <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/leo-kok/zoom_in.mp4
+Gedächtnis zoom_out: <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/leo-kok/zoom_out.mp4
+Video:             <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok.mp4
+Herkunft Frames:   <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok_herkunft.mp4 (oben eingefärbt, unten Ergebnis)
+Dauer Video:       9 min
+Befehl:            python -m lyra_2._src.inference.vipe_da3_gs_recon --input_video_path <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok.mp4
+3D-Teile:          1
+3D-Szene:          <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok_gs_ours/reconstructed_scene.ply
+Dauer 3D:          1 min
+Befehl:            python ~/lyra2/lyra2_herkunft.py <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok_gs_ours --video <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok.mp4
+Herkunft Splats:   <Workspace>/experimente/herkunft/outputs/2026-10-22_114211_leo-kok_zoom_fast_job4450143/videos/leo-kok_gs_ours/herkunft/ (reconstructed_scene_herkunft.ply, Videos, herkunft_splats.json)
+Dauer Herkunft:    0 min
+Ende:              2026-10-22 11:53:23
+Dauer gesamt:      11 min
+Status:            OK (Exit-Code 0)

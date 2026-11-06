@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Slurm logs and run outputs (stay on the cluster or go to an archive, not into git)
+*.log
+outputs/
+experimente/
+*.ply
+*.npz
+
+# Secrets
+.hf_token
