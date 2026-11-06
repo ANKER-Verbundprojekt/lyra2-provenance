@@ -13,9 +13,9 @@ Lyra 2.0 turns a single image into a video and then into an explorable 3D Gaussi
 
 This repository accompanies the paper
 
-> Henning, T., Meinecke, C., & Freybe, K. (2026). *Affektevokation und die Verräumlichung künstlerischer Werke im Kontext des NS-Gedenkens* (in preparation).
+> Henning, T., Meinecke, C., & Freybe, K. (2026). *Name still missing* (in preparation).
 
-It is part of the joint research project [ANKER](https://github.com/ANKER-Verbundprojekt), which studies how AI is changing archives, museums and memorials.
+It is part of the joint research project [ANKER](https://github.com/ANKER-Verbundprojekt), which studies the impact of generative AI on Holocaust Remembrance
 
 > **Language:** the scripts, their options and their messages are in German. *Herkunft* = provenance, *Original* = covered by the input image, *generiert* = generated.
 
@@ -33,10 +33,10 @@ It is part of the joint research project [ANKER](https://github.com/ANKER-Verbun
 
 ## What the colors mean
 
-| Color | Meaning | What it does *not* mean |
+| Color | Meaning | 
 |---|---|---|
-| Orange `#E69F00` | The splat is visible from the camera of the original image: its center lies at most δ = 6 % behind the depth rendered from there. | That the splat is an unaltered copy of the artwork. All splats are generated: the frames pass through the model's video autoencoder, and depth is estimated. |
-| Blue `#0072B2` | The splat is not visible from the original camera. The image provides no basis for it. | That it is wrong. It is the model's invention. |
+| Orange `#E69F00` | The splat is visible from the camera of the original image: its center lies at most δ = 6 % behind the depth rendered from there. |
+| Blue `#0072B2` | The splat is not visible from the original camera. The image provides no basis for it. | 
 
 The two colors come from the Okabe–Ito palette and stay distinguishable for the most common forms of color vision deficiency. Splats are tinted, not repainted (25 % orange, 45 % blue), so the scene remains recognizable.
 
@@ -44,7 +44,7 @@ The two colors come from the Okabe–Ito palette and stay distinguishable for th
 
 All videos are also in [`media/`](media/).
 
-### Leo Kok, *Barrack 56, Westerbork camp*, February 1944
+### Leo Kok, *Work Barrack 56, Westerbork camp*, February 1944
 
 The camera starts behind the viewpoint of the original drawing and moves into the barrack. The further it goes, the more of what it sees is blue.
 
@@ -65,7 +65,7 @@ Painted in hiding in Amsterdam. The scene seen from outside, then from inside th
 
 ### Failure case: turning the camera sideways
 
-When the camera turns sideways, Lyra 2.0 treats the drawing as a picture on a wall and generates a modern gallery around it (uncolored video frames). We therefore only use camera paths that move into the image and back out (zoom-in and zoom-out).
+When the camera turns sideways, which only a custom trajectory allows, Lyra 2.0 treats the drawing as a picture on a wall and generates a modern gallery around it (uncolored video frames). For the results above we therefore use the zoom mode, which only moves into the image and back out.
 
 <!-- Video: replace the next line with media/leo-kok_failure-gallery.mp4 -->
 [![Leo Kok's drawing hanging as a picture in a generated modern gallery](media/leo-kok_failure-gallery_poster.jpg)](media/leo-kok_failure-gallery.mp4)
@@ -80,15 +80,9 @@ Both works were made by young Jewish artists under Nazi persecution: Leo Kok (19
 
 ## How it works
 
-1. **Frames, during generation** (`lyra2_launch.py --herkunft`). The original image is projected with its depth map into every camera pose of the path, using the same geometry Lyra uses to build its 3D memory. Wherever it lands, the frame shows content of the original; everything else was generated. A *detail share* records how much resolution the original still provides when the camera comes closer (1 = original size or smaller, 0.25 = twice as close, 0.11 = three times as close).
+1. **Frames, during generation** (`lyra2_launch.py --herkunft`). The original image is projected with its depth map into every camera pose of the path, using the same geometry Lyra uses to build its 3D memory. Wherever it lands, the frame shows content of the original; everything else was generated. 
 2. **Splats, after the 3D reconstruction** (`lyra2_herkunft.py`). The scene is rendered from the camera of the original image with gsplat, as in Lyra's own reconstruction. A splat counts as *original* if its center lies at most `--toleranz` (default 0.06) behind the rendered depth. The script also reports the share of original splats for δ = 2, 4, 6, 10 and 15 %, so the dependence on δ is visible. For original splats it estimates the detail share from how close later cameras came.
-3. **Export.** A tinted copy of the scene with two additional per-splat properties: `herkunft` (1 = original, 0 = generated) and `detail` (0 … 1). Any tool that reads PLY files can filter on them, for example:
 
-   ```python
-   from plyfile import PlyData
-   v = PlyData.read("reconstructed_scene_herkunft.ply")["vertex"].data
-   original = v["herkunft"] > 0.5          # True for orange splats
-   ```
 
 **Output files**
 
@@ -103,9 +97,18 @@ Both works were made by young Jewish artists under Nazi persecution: Leo Kok (19
 | `gs_trajectory_herkunft.mp4` | camera path through the tinted scene, below it the normal rendering |
 | `video_herkunft_3d.mp4`, `.csv`, `.png` | the generated video tinted by the splats (with occlusion), share per frame |
 | `herkunft_splats.json` | counts, settings, share of original splats per tolerance |
-| `reconstructed_scene_nur_original.ply`, `…_nur_generiert.ply` | only with `--teilen` |
 
 ## Usage
+
+### Lyra's two camera modes
+
+Lyra 2.0 generates the video along a camera path and offers two ways to set it. The scripts support both (`MODE=zoom` or `MODE=traj` in `lyra2_run.sbatch`), but the provenance analysis is just tested on zoom.
+
+| Mode | Camera path | Used here |
+|---|---|---|
+| **Zoom** (default, `MODE=zoom`; Lyra's `lyra2_zoomgs_inference`) | Lyra's own path: into the image (zoom-in) and back out (zoom-out). Distances are multiples of the scene's center depth (`ZOOM_IN`, `ZOOM_OUT`), lengths 81, 161, 241 … frames. We added a travel direction parallel to the floor or towards a vanishing point (`ZOOM_BODEN`), so the camera does not drift towards the ceiling. | for all results above |
+| **Custom trajectory** (`MODE=traj`; Lyra's `lyra2_custom_traj_inference`) | Any path, given as one camera pose per frame in a `trajectory.npz`. `make_trajectory.py` builds such paths from the building blocks `rein`, `zurueck`, `raus`, `schwenk`, `links` and `rechts` (in, back, out to the start, pan, left, right) and adds a sentence describing the motion to the prompt of each 80-frame chunk. | in experiments; turning the camera led to the failure case |
+
 
 ### Provenance for an existing Lyra 2.0 reconstruction
 
@@ -221,8 +224,7 @@ GitHub shows a "Cite this repository" button based on [CITATION.cff](CITATION.cf
 ## Acknowledgements
 
 The joint project ANKER is funded by the German Federal Ministry of Research, Technology and Space (BMFTR).
-<!-- TODO: grant number (Förderkennzeichen) -->
 
 The authors gratefully acknowledge the computing time made available to them on the high-performance computer at the NHR Center of TU Dresden. This center is jointly supported by the Federal Ministry of Research, Technology and Space of Germany and the state governments participating in the NHR ([www.nhr-verein.de/unsere-partner](https://www.nhr-verein.de/unsere-partner)).
 
-The provenance analysis and the helper scripts were written with the assistance of Claude Opus 5.5 (Anthropic). The authors have reviewed the code and are responsible for it.
+The provenance analysis and the helper scripts were written with the assistance of Claude Opus 5.5 (Anthropic). 
