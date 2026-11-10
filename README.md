@@ -9,7 +9,7 @@
   Orange: covered by the original image. Blue: not visible from the original camera, no basis in the image.</sub>
 </p>
 
-Lyra 2.0 turns a single image into a video and then into an explorable 3D Gaussian Splatting (3DGS) scene. Once the camera moves into such a scene, nothing shows where the image ends and the model's invention begins. `lyra2_herkunft.py` adds this information after the fact: it tests every splat for whether it is visible from the camera of the original image, tints it accordingly and stores the result as a property of each splat in the exported PLY file, so the marking stays with the scene.
+Lyra 2.0 turns a single image into a video and then into an explorable 3D Gaussian Splatting (3DGS) scene. Once the camera moves into such a scene, it is not possible to tell which parts have a basis in the original image and which parts the model must have invented without a basis from the original image. `lyra2_herkunft.py` adds this information. It tests every splat for whether it is visible from the camera of the original image, tints it accordingly and stores the result as a property of each splat in the exported PLY file, so the marking stays with the scene.
 
 This repository accompanies the paper
 
@@ -17,7 +17,7 @@ This repository accompanies the paper
 
 It is part of the joint research project [ANKER](https://github.com/ANKER-Verbundprojekt), which studies the impact of generative AI on Holocaust Remembrance
 
-> **Language:** the scripts, their options and their messages are in German. *Herkunft* = provenance, *Original* = covered by the input image, *generiert* = generated.
+> **Language:** parts of the scripts, their options and their messages are in German. *Herkunft* = provenance, *generiert* = generated.
 
 **Contents:**
 [What the colors mean](#what-the-colors-mean) ·
@@ -34,7 +34,7 @@ It is part of the joint research project [ANKER](https://github.com/ANKER-Verbun
 ## What the colors mean
 
 | Color | Meaning | 
-|---|---|---|
+|---|---|
 | Orange `#E69F00` | The splat is visible from the camera of the original image: its center lies at most δ = 6 % behind the depth rendered from there. |
 | Blue `#0072B2` | The splat is not visible from the original camera. The image provides no basis for it. | 
 
@@ -65,7 +65,7 @@ Painted in hiding in Amsterdam. The scene seen from outside, then from inside th
 
 ### Failure case: turning the camera sideways
 
-When the camera turns sideways, which only a custom trajectory allows, Lyra 2.0 treats the drawing as a picture on a wall and generates a modern gallery around it (uncolored video frames). For the results above we therefore use the zoom mode, which only moves into the image and back out.
+When the camera turns sideways, which only a custom trajectory allows, Lyra 2.0 treats the drawing as a picture on a wall and generates a modern gallery around it (provenance not tested on this one). For the results above we therefore use the zoom mode, which only moves into the image and back out.
 
 <!-- Video: replace the next line with media/leo-kok_failure-gallery.mp4 -->
 [![Leo Kok's drawing hanging as a picture in a generated modern gallery](media/leo-kok_failure-gallery_poster.jpg)](media/leo-kok_failure-gallery.mp4)
@@ -83,21 +83,6 @@ Both works were made by young Jewish artists under Nazi persecution: Leo Kok (19
 1. **Frames, during generation** (`lyra2_launch.py --herkunft`). The original image is projected with its depth map into every camera pose of the path, using the same geometry Lyra uses to build its 3D memory. Wherever it lands, the frame shows content of the original; everything else was generated. 
 2. **Splats, after the 3D reconstruction** (`lyra2_herkunft.py`). The scene is rendered from the camera of the original image with gsplat, as in Lyra's own reconstruction. A splat counts as *original* if its center lies at most `--toleranz` (default 0.06) behind the rendered depth. The script also reports the share of original splats for δ = 2, 4, 6, 10 and 15 %, so the dependence on δ is visible. For original splats it estimates the detail share from how close later cameras came.
 
-
-**Output files**
-
-| File | Content |
-|---|---|
-| *Next to the generated video* | |
-| `<video>_herkunft.mp4` | top: tinted frames, bottom: the generated video; the bar shows the share from the original |
-| `<video>_herkunft.csv`, `.png` | per frame: share of the image area from the original and its detail share |
-| `<video>_herkunft.npz` | the masks |
-| *In `<reconstruction>/herkunft/`* | |
-| `reconstructed_scene_herkunft.ply` | tinted scene with the properties `herkunft` and `detail` |
-| `gs_trajectory_herkunft.mp4` | camera path through the tinted scene, below it the normal rendering |
-| `video_herkunft_3d.mp4`, `.csv`, `.png` | the generated video tinted by the splats (with occlusion), share per frame |
-| `herkunft_splats.json` | counts, settings, share of original splats per tolerance |
-
 ## Usage
 
 ### Lyra's two camera modes
@@ -110,11 +95,10 @@ Lyra 2.0 generates the video along a camera path and offers two ways to set it. 
 | **Custom trajectory** (`MODE=traj`; Lyra's `lyra2_custom_traj_inference`) | Any path, given as one camera pose per frame in a `trajectory.npz`. `make_trajectory.py` builds such paths from the building blocks `rein`, `zurueck`, `raus`, `schwenk`, `links` and `rechts` (in, back, out to the start, pan, left, right) and adds a sentence describing the motion to the prompt of each 80-frame chunk. | in experiments; turning the camera led to the failure case |
 
 
-### Provenance for an existing Lyra 2.0 reconstruction
+### Test Setup for an existing Lyra 2.0 reconstruction
 
-Requirements: the Lyra 2.0 environment (Python 3.10, PyTorch, gsplat and Lyra's Depth Anything 3 module), so that the scene is rendered exactly as in Lyra's reconstruction, plus `numpy`, `plyfile` and `opencv-python`; `matplotlib` for the diagrams. Without gsplat, `--renderer punkte` falls back to a coarse point approximation that is only meant for testing.
+Requirements: the Lyra 2.0 environment (Python 3.10, PyTorch, gsplat and Lyra's Depth Anything 3 module), so that the scene is rendered exactly as in Lyra's reconstruction, plus `numpy`, `plyfile` and `opencv-python`; `matplotlib` for the diagrams.
 
-The reconstruction folder must contain `reconstructed_scene.ply` and `cameras.npz`, as written by Lyra's `vipe_da3_gs_recon` or `vipe_da3_chunked_gs_recon`.
 
 ```bash
 source ~/lyra2/lyra2_env.sh          # activates the Lyra environment (cluster set-up below)
@@ -201,7 +185,7 @@ GPU inference is not guaranteed to be bit-identical, so a repeated run with the 
 
 Artworks:
 
-- Leo Kok (1923–1945), *Barrack 56, Westerbork camp*, February 1944. Image source: [MEMORISE 3D Prisoner Artwork Explorer](https://memorise.sdu.dk/3d-prisoner-paintings/).
+- Leo Kok (1923–1945), *Barrack 56, Westerbork camp*, February 1944. Image source: Nijstad, J. (Ed.). (1991). Getekend in Westerbork: Leven en werk van Leo Kok 1923–1945 [Westerbork drawings: The life and work of Leo Kok 1923–1945]. Balans.
   <!-- TODO: holding institution of the drawing, if MEMORISE / Kamp Westerbork name one -->
 - Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding in Amsterdam. United States Holocaust Memorial Museum, courtesy of Eva Schloss ([USHMM Photo Archives](https://collections.ushmm.org/search/catalog/pa1174686)).
   <!-- TODO: confirm that pa1174686 is the image used -->
