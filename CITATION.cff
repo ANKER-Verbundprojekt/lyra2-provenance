@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the accompanying paper below."
 type: software
 title: "lyra2-provenance: provenance coloring for 3D Gaussian Splatting scenes generated with Lyra 2.0"
 authors:
@@ -25,6 +25,24 @@ keywords:
   - Lyra 2.0
   - Holocaust remembrance
   - digital humanities
+preferred-citation:
+  type: article
+  title: "Tint and Trace: Visual Provenance in AI-Generated 3D Scenes of Art Made Under Nazi Persecution"
+  authors:
+    - family-names: Henning
+      given-names: Tim
+    - family-names: Freybe
+      given-names: Konstantin
+    - family-names: Meinecke
+      given-names: Christofer
+  year: 2026
+  status: submitted
+  abstract: >-
+    We investigate visual provenance in AI-generated image-to-3D scenes
+    within Holocaust Remembrance. Since such models must extrapolate from
+    their training data whatever a single image does not show, we
+    color-code each generated scene, distinguishing regions grounded in
+    the original artwork from those synthesized without any basis in it.
 references:
   - type: article
     title: "Lyra 2.0: Explorable Generative 3D Worlds"

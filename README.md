@@ -13,9 +13,9 @@ Lyra 2.0 turns a single image into a video and then into an explorable 3D Gaussi
 
 This repository accompanies the paper
 
-> Henning, T., Meinecke, C., & Freybe, K. (2026). *Name still missing* (in preparation).
+> Henning, T., Freybe, K. & Meinecke, C. (2026). Tint and Trace: Visual Provenance in AI-Generated 3D Scenes of Art Made Under Nazi Persecution. *Under review.*
 
-It is part of the joint research project [ANKER](https://github.com/ANKER-Verbundprojekt), which studies the impact of generative AI on Holocaust Remembrance
+It is part of the joint research project [ANKER](https://github.com/ANKER-Verbundprojekt), which studies the impact of generative AI on Holocaust Remembrance.
 
 > **Language:** parts of the scripts, their options and their messages are in German. *Herkunft* = provenance, *generiert* = generated.
 
