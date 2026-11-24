@@ -13,11 +13,13 @@ Videos and still images that document the method. Most of them are renderings of
 
 ## Terms of use
 
-These files are **not** covered by the MIT License of the code. They are shared to document the method for scholarly purposes. Please do not reuse, edit or redistribute them without asking the authors.
+These files are **not** covered by the MIT License of the code. They are shared to document the method for scholarly, non-commercial purposes. Please do not reuse, edit or redistribute them without asking the authors.
 
-NVIDIA claims no ownership rights in the outputs of Lyra 2.0. The depicted artworks remain subject to the rights and terms of use of their holders.
+The files show the artworks credited below. The authors hold no rights in these works and cannot grant any; reuse may also require permission from the holders of the original images. For the `geiringer_*` files, this is the United States Holocaust Memorial Museum.
 
-## Artworks
+The files are based on outputs of Lyra 2.0, generated for research under the NVIDIA Internal Scientific Research and Development Model License. NVIDIA claims no ownership rights in outputs.
 
-- Leo Kok (1923–1945), *Barrack 56, Westerbork camp*, February 1944. Image source: Nijstad, J. (Ed.). (1991). Getekend in Westerbork: Leven en werk van Leo Kok 1923–1945 [Westerbork drawings: The life and work of Leo Kok 1923–1945]. Balans.
-- Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding. United States Holocaust Memorial Museum, courtesy of Eva Schloss ([USHMM Photo Archives](https://collections.ushmm.org/search/catalog/pa1174686)).
+## Image credits
+
+- `leo-kok_*`: Leo Kok (1923–1945), *Work Barrack 56, Westerbork camp*, February 1944. Image source: Nijstad, J. (Ed.). (1990). *Getekend in Westerbork: Leven en werk van Leo Kok 1923–1945* [Westerbork drawings: The life and work of Leo Kok 1923–1945]. Balans.
+- `geiringer_*`: Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding. Image source: United States Holocaust Memorial Museum, courtesy of Eva Schloss, [Photograph Number 55015](https://collections.ushmm.org/search/catalog/pa1174686). Copyright: United States Holocaust Memorial Museum; use is subject to the Museum's [Terms of Use](https://www.ushmm.org/information/about-the-museum/terms-of-use).

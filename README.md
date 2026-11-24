@@ -3,9 +3,9 @@
 **Marking what a generative model added: provenance coloring for 3D Gaussian Splatting scenes generated from a single image with NVIDIA Lyra 2.0**
 
 <p align="center">
-  <img src="media/leo-kok_provenance_preview.webp" width="640" alt="Camera flight into a 3D scene generated from Leo Kok's drawing of Barrack 56 in Westerbork. Regions covered by the original drawing are tinted orange, regions without basis in the drawing blue.">
+  <img src="media/leo-kok_provenance_preview.webp" width="640" alt="Camera flight into a 3D scene generated from Leo Kok's drawing of Work Barrack 56 in Westerbork. Regions covered by the original drawing are tinted orange, regions without basis in the drawing blue.">
   <br>
-  <sub>3D scene generated with Lyra 2.0 from Leo Kok, <i>Barrack 56, Westerbork camp</i>, February 1944.<br>
+  <sub>3D scene generated with Lyra 2.0 from Leo Kok, <i>Work Barrack 56, Westerbork camp</i>, February 1944.<br>
   Orange: covered by the original image. Blue: not visible from the original camera, no basis in the image.</sub>
 </p>
 
@@ -62,6 +62,8 @@ Painted in hiding in Amsterdam. The scene seen from outside, then from inside th
 
 <!-- Video: replace the next line with media/geiringer_provenance.mp4 -->
 [![The scene generated from Geiringer's painting, the room in orange, its surroundings in blue](media/geiringer_provenance_poster.jpg)](media/geiringer_provenance.mp4)
+
+<sub>Original image: United States Holocaust Memorial Museum, courtesy of Eva Schloss ([Photograph Number 55015](https://collections.ushmm.org/search/catalog/pa1174686)).</sub>
 
 ### Failure case: turning the camera sideways
 
@@ -178,17 +180,16 @@ GPU inference is not guaranteed to be bit-identical, so a repeated run with the 
 
 ## Rights and licenses
 
-- **Code and examples** (`*.py`, `*.sh`, `*.sbatch`, `examples/`): MIT License, see [LICENSE](LICENSE).
-- **Lyra 2.0 is not included.** Its source code is released under the Apache 2.0 License; the model weights are released under the NVIDIA Internal Scientific Research and Development Model License (internal scientific research and development, non-production use). Download them yourself from Hugging Face and check the license before use.
-- **Videos and images** in `media/` are not covered by the MIT License; see [media/README.md](media/README.md).
-- **The original artworks are not part of this repository.** For the works and their terms of use, please refer to the sources below.
+- **Code, documentation and examples** (`*.py`, `*.sh`, `*.sbatch`, README files, `examples/`): MIT License, see [LICENSE](LICENSE).
+- **Lyra 2.0 is not included.** Its source code is released under the Apache 2.0 License; the model weights are released under the [NVIDIA Internal Scientific Research and Development Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/) (internal scientific research and development, non-production use). Download them yourself from [Hugging Face](https://huggingface.co/nvidia/Lyra-2.0) and check the license before use.
+- **Videos and images** in `media/` are not covered by the MIT License; see [media/README.md](media/README.md). They show the artworks credited below, and the MIT License grants no rights in these works.
+- **The input images of the artworks are not included.** They remain subject to the rights and terms of use of their holders; see the image credits below.
 
-Artworks:
+### Image credits
 
-- Leo Kok (1923–1945), *Barrack 56, Westerbork camp*, February 1944. Image source: Nijstad, J. (Ed.). (1991). Getekend in Westerbork: Leven en werk van Leo Kok 1923–1945 [Westerbork drawings: The life and work of Leo Kok 1923–1945]. Balans.
+- Leo Kok (1923–1945), *Work Barrack 56, Westerbork camp*, February 1944. Image source: Nijstad, J. (Ed.). (1990). *Getekend in Westerbork: Leven en werk van Leo Kok 1923–1945* [Westerbork drawings: The life and work of Leo Kok 1923–1945]. Balans.
   <!-- TODO: holding institution of the drawing, if MEMORISE / Kamp Westerbork name one -->
-- Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding in Amsterdam. United States Holocaust Memorial Museum, courtesy of Eva Schloss ([USHMM Photo Archives](https://collections.ushmm.org/search/catalog/pa1174686)).
-  <!-- TODO: confirm that pa1174686 is the image used -->
+- Heinz Geiringer (1926–1945), *Crying Boy Bent Over Table*, 1944, painted in hiding in Amsterdam. Image source: United States Holocaust Memorial Museum, courtesy of Eva Schloss, [Photograph Number 55015](https://collections.ushmm.org/search/catalog/pa1174686). Copyright: United States Holocaust Memorial Museum; use is subject to the Museum's [Terms of Use](https://www.ushmm.org/information/about-the-museum/terms-of-use).
 
 ## Citation
 
